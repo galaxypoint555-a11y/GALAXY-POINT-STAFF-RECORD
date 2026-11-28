@@ -365,7 +365,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: REPORT -->
+      <!-- TAB 2: REPORT (NO CLAIMED TILL NOW HERE — MOVED TO SALARY SLIP) -->
       <div id="staff-view-tasks" class="hidden space-y-5 animate-view">
         <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -373,14 +373,9 @@
               <h3 class="font-bold text-base sm:text-lg text-slate-900">🎯 Assigned Tasks</h3>
               <p class="text-xs text-slate-500">Tasks assigned by Jagdish Boss sync live &amp; incentive tasks are highlighted</p>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="staff-report-claimed-incentive-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tabular-nums">
-                🏆 Claimed Till Now: ₹0
-              </span>
-              <button type="button" onclick="window.requestBrowserNotificationPermission(true)" class="px-3 py-1.5 rounded-xl bg-blue-50 text-gp-royal text-xs font-bold">
-                🔔 Alerts
-              </button>
-            </div>
+            <button type="button" onclick="window.requestBrowserNotificationPermission(true)" class="px-3 py-1.5 rounded-xl bg-blue-50 text-gp-royal text-xs font-bold">
+              🔔 Alerts
+            </button>
           </div>
           <div id="staff-assigned-tasks-list" class="space-y-3"></div>
         </div>
@@ -438,7 +433,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: SLIP / REWARD -->
+      <!-- TAB 3: SLIP / REWARD (WITH MONTH-WISE TOTAL INCENTIVE IN SALARY SLIP) -->
       <div id="staff-view-salary" class="hidden space-y-5 animate-view">
         <div class="min-h-[68vh] rounded-3xl bg-gradient-to-br from-[#071530] via-[#0B2249] to-[#1444A8] text-white p-6 sm:p-8 shadow-xl flex flex-col justify-between border border-blue-400/25">
           <div class="flex items-center justify-between">
@@ -457,14 +452,11 @@
               <p id="incentive-hero-counter-note" class="text-xs text-blue-100 max-w-sm mt-1">
                 Once Jagdish Boss approves your incentive, you can collect payment from Vishal at the counter.
               </p>
-              <p id="incentive-hero-claimed-total" class="text-xs font-bold text-amber-300 mt-2">
-                Total Claimed Incentive Till Now: ₹0
-              </p>
             </div>
           </div>
 
           <div class="text-center pt-3 border-t border-white/15">
-            <p class="text-xs text-blue-200 font-semibold">↓ Scroll down to view Monthly Salary Slip</p>
+            <p class="text-xs text-blue-200 font-semibold">↓ Scroll down to view Monthly Salary Slip &amp; Month-Wise Incentive</p>
           </div>
         </div>
 
@@ -484,10 +476,14 @@
             <span>▾</span>
           </button>
 
-          <div id="monthly-slip-details-panel" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div id="monthly-slip-details-panel" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <p class="text-xs font-semibold text-slate-500">Base Salary</p>
               <p id="slip-base-salary" class="font-bold text-lg text-slate-900 mt-1 tabular-nums">₹0</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+              <p class="text-xs font-semibold text-purple-700">Month Incentive</p>
+              <p id="slip-month-incentive" class="font-bold text-lg text-purple-900 mt-1 tabular-nums">₹0</p>
             </div>
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
               <p class="text-xs font-semibold text-emerald-700">Loyalty Bonus</p>
@@ -497,7 +493,7 @@
               <p class="text-xs font-semibold text-amber-700">Advances / Paid</p>
               <p id="slip-deductions" class="font-bold text-lg text-amber-900 mt-1 tabular-nums">₹0</p>
             </div>
-            <div class="p-4 rounded-2xl bg-gp-navy text-white">
+            <div class="p-4 rounded-2xl bg-gp-navy text-white col-span-2 sm:col-span-1">
               <p class="text-xs font-semibold text-blue-200">Net / Pending Payable</p>
               <p id="slip-net-payable" class="font-bold text-xl text-amber-300 mt-1 tabular-nums">₹0</p>
             </div>
@@ -708,46 +704,49 @@
           </div>
 
           <div class="p-3 space-y-1 text-xs font-semibold overflow-y-auto max-h-[calc(100vh-210px)]">
-            <button type="button" data-boss-nav="live" onclick="window.switchBossTab('live'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gp-blue text-white font-bold text-left">
-              <span class="flex items-center gap-3"><span>🏠</span><span>Dashboard &amp; Live GPS</span></span>
+            <button type="button" data-boss-nav="live" onclick="window.switchBossTab('live'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gp-blue text-white font-bold text-left">
+              <span class="flex items-center gap-2.5"><span>🏠</span><span>Dashboard &amp; Live GPS</span></span>
             </button>
-            <button type="button" data-boss-nav="tasks" onclick="window.switchBossTab('tasks'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>🎯</span><span>Tasks, Incentives &amp; Broadcast</span></span>
+            <button type="button" data-boss-nav="tasks" onclick="window.switchBossTab('tasks'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>🎯</span><span>Tasks, Incentives &amp; Broadcast</span></span>
+              <span id="badge-boss-pending-tasks" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-bold">0</span>
             </button>
-            <button type="button" data-boss-nav="override" onclick="window.switchBossTab('override'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>🛡️</span><span>Attendance Override</span></span>
+            <button type="button" data-boss-nav="override" onclick="window.switchBossTab('override'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>🛡️</span><span>Attendance Override</span></span>
             </button>
-            <button type="button" data-boss-nav="staffreport" onclick="window.switchBossTab('staffreport'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>📋</span><span>Staff Report</span></span>
+            <button type="button" data-boss-nav="staffreport" onclick="window.switchBossTab('staffreport'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>📋</span><span>Staff Report</span></span>
             </button>
-            <button type="button" data-boss-nav="breaks" onclick="window.switchBossTab('breaks'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>☕</span><span>Check Live Break Status</span></span>
+            <button type="button" data-boss-nav="breaks" onclick="window.switchBossTab('breaks'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>☕</span><span>Check Live Break Status</span></span>
               <span id="badge-boss-onbreak" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-bold">0</span>
             </button>
-            <button type="button" data-boss-nav="monthly" onclick="window.switchBossTab('monthly'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>💰</span><span>Editable Salary &amp; Holidays</span></span>
+            <button type="button" data-boss-nav="monthly" onclick="window.switchBossTab('monthly'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>💰</span><span>Editable Salary &amp; Holidays</span></span>
             </button>
-            <button type="button" data-boss-nav="leaves" onclick="window.switchBossTab('leaves'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>🍃</span><span>Leave &amp; Advance</span></span>
+            <button type="button" data-boss-nav="leaves" onclick="window.switchBossTab('leaves'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>🍃</span><span>Leave &amp; Advance</span></span>
+              <span id="badge-boss-pending-la" class="hidden px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold">0</span>
             </button>
-            <button type="button" data-boss-nav="learning" onclick="window.switchBossTab('learning'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>🎓</span><span>Learning Videos &amp; Scores</span></span>
+            <button type="button" data-boss-nav="learning" onclick="window.switchBossTab('learning'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>🎓</span><span>Learning Videos &amp; Scores</span></span>
+              <span id="badge-boss-pending-learn" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-bold">0</span>
             </button>
-            <button type="button" data-boss-nav="analytics" onclick="window.switchBossTab('analytics'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>📊</span><span>Dept Graphs &amp; Rewards</span></span>
+            <button type="button" data-boss-nav="analytics" onclick="window.switchBossTab('analytics'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>📊</span><span>Dept Graphs &amp; Rewards</span></span>
             </button>
-            <button type="button" data-boss-nav="directory" onclick="window.switchBossTab('directory'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>👥</span><span>Add / Delete Staff</span></span>
+            <button type="button" data-boss-nav="directory" onclick="window.switchBossTab('directory'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>👥</span><span>Add / Delete Staff</span></span>
             </button>
-            <button type="button" data-boss-nav="personal" onclick="window.switchBossTab('personal'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>👤</span><span>Staff Personal Info</span></span>
+            <button type="button" data-boss-nav="personal" onclick="window.switchBossTab('personal'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>👤</span><span>Staff Personal Info</span></span>
             </button>
-            <button type="button" data-boss-nav="chat" onclick="window.switchBossTab('chat'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>💬</span><span>Team Group Chat</span></span>
-              <span id="badge-boss-chat" class="hidden px-1.5 py-0.2 rounded-full bg-red-500 text-white text-[10px] font-bold">0</span>
+            <button type="button" data-boss-nav="chat" onclick="window.switchBossTab('chat'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>💬</span><span>Team Group Chat</span></span>
+              <span id="badge-boss-chat" class="hidden px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold">0</span>
             </button>
-            <button type="button" data-boss-nav="archive" onclick="window.switchBossTab('archive'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
-              <span class="flex items-center gap-3"><span>🗄️</span><span>6-Month / 1-Yr Archive</span></span>
+            <button type="button" data-boss-nav="archive" onclick="window.switchBossTab('archive'); window.closeBossSidebarMobile();" class="boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition">
+              <span class="flex items-center gap-2.5"><span>🗄️</span><span>6-Month / 1-Yr Archive</span></span>
             </button>
           </div>
         </div>
@@ -816,7 +815,7 @@
           <!-- 30-SECOND AUTO-DISMISS + INSTANT CROSS (✕) BOSS REAL-TIME ALERT STACK -->
           <div id="boss-30s-alerts-stack" class="space-y-2.5"></div>
 
-          <!-- DASHBOARD-ONLY 6 KPI CARDS (ACTIVE TOTAL MEMBER ON BREAK NEXT TO BREAK EXCEEDED) -->
+          <!-- DASHBOARD-ONLY 6 KPI CARDS -->
           <div id="boss-dashboard-widgets" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             <div onclick="window.openCheckedInTodayModal()" class="cursor-pointer bg-white rounded-2xl p-4 border border-blue-200 hover:border-gp-blue shadow-2xs flex items-center justify-between transition">
               <div>
@@ -854,20 +853,20 @@
               <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">☕</div>
             </div>
 
-            <div onclick="window.switchBossTab('leaves')" class="cursor-pointer bg-white rounded-2xl p-4 border border-purple-100 shadow-2xs flex items-center justify-between hover:border-purple-300 transition">
+            <div onclick="window.switchBossTab('leaves')" class="cursor-pointer bg-white rounded-2xl p-4 border border-purple-200 shadow-2xs flex items-center justify-between hover:border-purple-400 transition">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Pending Leaves</p>
                 <p id="kpi-pending-leaves" class="font-bold text-2xl text-slate-900 mt-0.5 tabular-nums">0</p>
-                <span class="text-[11px] font-semibold text-purple-600">Click to View →</span>
+                <span id="kpi-pending-leaves-tag" class="text-[11px] font-semibold text-purple-600">Click to View →</span>
               </div>
               <div class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg shrink-0">🍃</div>
             </div>
 
-            <div onclick="window.switchBossTab('leaves')" class="cursor-pointer bg-white rounded-2xl p-4 border border-emerald-100 shadow-2xs flex items-center justify-between hover:border-emerald-300 transition">
+            <div onclick="window.switchBossTab('leaves')" class="cursor-pointer bg-white rounded-2xl p-4 border border-emerald-200 shadow-2xs flex items-center justify-between hover:border-emerald-400 transition">
               <div>
                 <p class="text-xs font-semibold text-slate-500">Advance Requests</p>
                 <p id="kpi-pending-advances" class="font-bold text-2xl text-slate-900 mt-0.5 tabular-nums">0</p>
-                <span class="text-[11px] font-semibold text-emerald-600">Click to View →</span>
+                <span id="kpi-pending-advances-tag" class="text-[11px] font-semibold text-emerald-600">Click to View →</span>
               </div>
               <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">₹</div>
             </div>
@@ -1184,14 +1183,20 @@
             </div>
           </div>
 
-          <!-- BOSS VIEW 7: LEAVE & ADVANCE -->
+          <!-- BOSS VIEW 7: LEAVE & ADVANCE (WITH PENDING COUNT HEADER PILLS) -->
           <div id="boss-view-leaves" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 animate-view">
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs">
-              <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-3">🍃 Leave &amp; Paid Week Off Requests</h3>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">🍃 Leave &amp; Paid Week Off Requests</h3>
+                <span id="boss-leaves-pending-pill" class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 text-xs font-bold tabular-nums">0 Pending</span>
+              </div>
               <div id="boss-leaves-list" class="space-y-3"></div>
             </div>
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs">
-              <h3 class="font-bold text-base sm:text-lg text-slate-900 mb-3">💸 Salary Advance Requests</h3>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">💸 Salary Advance Requests</h3>
+                <span id="boss-advances-pending-pill" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold tabular-nums">0 Pending</span>
+              </div>
               <div id="boss-advances-list" class="space-y-3"></div>
             </div>
           </div>
@@ -1243,44 +1248,34 @@
             </div>
           </div>
 
-          <!-- BOSS VIEW 9: DEPT GRAPHS & REWARDS (SALES, ACCESSORIES & SERVICE RANKING WITH EMPLOYEE NAME + DEPT) -->
+          <!-- BOSS VIEW 9: SINGLE LARGE DEPARTMENT-SELECTOR GRAPH (CUMULATIVE TOTAL TILL NOW + EMPLOYEE DETAILS BELOW) -->
           <div id="boss-view-analytics" class="hidden space-y-5 animate-view">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div class="lg:col-span-8 space-y-5">
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900">📊 Sales Leaderboard (New &amp; Pre-Owned Salesmen)</h3>
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-gp-royal text-[11px] font-bold">Ranked by Total Sale</span>
+              <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 class="font-bold text-base sm:text-lg text-slate-900">📊 Department Performance Leaderboard (Total Till Now)</h3>
+                    <p id="boss-graph-subtitle" class="text-xs text-slate-500">Choose department above to rank employees by cumulative Total Sale / Amount / Phones till now</p>
                   </div>
-                  <p class="text-xs text-slate-500 mb-4">Higher total sale ranks higher • Shows Employee Name + ID &amp; Department</p>
-                  <div class="h-64">
-                    <canvas id="boss-sales-chart"></canvas>
-                  </div>
+                  <select id="boss-graph-dept-select" onchange="window.renderBossAnalyticsChart()"
+                    class="px-4 py-2.5 rounded-2xl border border-blue-200 bg-blue-50/70 text-gp-navy text-xs font-bold outline-none focus:border-gp-blue">
+                    <option value="SALES_ALL">Sales (New + Pre-Owned Dept)</option>
+                    <option value="New Department">New Department (Total Sale Till Now)</option>
+                    <option value="Pre-Owned Department">Pre-Owned Department (Total Sale Till Now)</option>
+                    <option value="Accessories Department">Accessories Department (Total Amount Till Now)</option>
+                    <option value="Service Center">Service Center (Total Phones Serviced Till Now)</option>
+                    <option value="Social Department">Social Department (Total Videos Till Now)</option>
+                    <option value="Accountant">Accountant</option>
+                    <option value="Backend">Backend</option>
+                  </select>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-2xs">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                      <h3 class="font-bold text-sm sm:text-base text-slate-900">🎧 Accessories Ranking</h3>
-                      <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Total Amount</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mb-3">Ranked by Total Accessories Amount</p>
-                    <div class="h-52">
-                      <canvas id="boss-accessories-chart"></canvas>
-                    </div>
-                  </div>
-
-                  <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-2xs">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                      <h3 class="font-bold text-sm sm:text-base text-slate-900">🛠️ Service Center Ranking</h3>
-                      <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">Total Phones</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mb-3">Ranked by Total Phones Serviced</p>
-                    <div class="h-52">
-                      <canvas id="boss-service-chart"></canvas>
-                    </div>
-                  </div>
+                <div class="h-80 w-full">
+                  <canvas id="boss-single-dept-chart"></canvas>
                 </div>
+
+                <!-- Employee Name, Employee ID, Designation & Total Till Now Cards Below Graphic -->
+                <div id="boss-graph-employee-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-100"></div>
               </div>
 
               <div class="lg:col-span-4 bg-gradient-to-br from-[#081838] to-[#1444A8] text-white rounded-3xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
@@ -1318,7 +1313,7 @@
                   </div>
                   <div>
                     <label class="block font-bold text-slate-700 mb-1">Registered Gmail ID *</label>
-                    <input id="new-staff-email" type="email" required placeholder="rahul@galaxypoint.com" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
+                    <input id="new-staff-email" type="email" required placeholder="rahul@gmail.com" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold" />
                   </div>
                   <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -1451,7 +1446,7 @@
       </div>
     </div>
   </div>
- <script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -1496,7 +1491,7 @@
     const STORE_COORDS = { lat: 19.0473, lng: 73.0699, radiusMeters: 350 };
     const BOSS_EMAIL = "jagdishboss@galaxypoint.com";
 
-    // ==================== LOCKED 19-MEMBER GALAXY POINT ROSTER (WITH EXACT LOGIN GMAIL IDS) ====================
+    // ==================== LOCKED 19-MEMBER GALAXY POINT ROSTER (LATEST ORIGINAL GMAIL IDS) ====================
     const DEFAULT_STAFF_DIRECTORY = [
       { id: "sahab", empId: "GP-001", name: "SAHAB", firstName: "Sahab", email: "siddiquishahaab@gmail.com", aliases: ["sahab", "sahib", "siddiquishahaab"], dept: "New Department", designation: "Sales Man", shift: "11:00 AM - 10:30 PM", baseSalary: 18000 },
       { id: "rajni", empId: "GP-002", name: "RAJNI", firstName: "Rajni", email: "rajjumali9898@gmail.com", aliases: ["rajni", "rajjumali"], dept: "New Department", designation: "Sales Man", shift: "11:00 AM - 10:30 PM", baseSalary: 18000 },
@@ -1549,9 +1544,7 @@
       firstAttendanceSnapshotDone: false,
       firstChatSnapshotDone: false,
       activeBreakTimerInterval: null,
-      salesChartInstance: null,
-      accessoriesChartInstance: null,
-      serviceChartInstance: null,
+      singleDeptChartInstance: null,
       bossDropdownBuilt: false,
       archive90Rows: [],
       staffReportMonthRows: [],
@@ -1608,15 +1601,10 @@
       const emailLower = (user.email || "").toLowerCase().trim();
       const prefix = emailLower.split("@")[0].replace(/[^a-z0-9]/g, "");
 
-      // 1. Exact email match against locked 19-member directory
       let found = state.staffList.find(s => (s.email || "").toLowerCase().trim() === emailLower);
-
-      // 2. Exact staff id match
       if (!found) {
         found = state.staffList.find(s => (s.id || "").toLowerCase() === prefix);
       }
-
-      // 3. Alias / substring match
       if (!found) {
         found = state.staffList.find(s => {
           const aliases = Array.isArray(s.aliases) ? s.aliases : [s.id, s.firstName];
@@ -1643,22 +1631,36 @@
       };
     }
 
+    // Multi-key lookup by staffId, email, or empId so check-ins always appear immediately in Boss panel
     function findAttendanceRecordForStaff(staff) {
       if (!staff) return {};
       const sid = (staff.id || "").toLowerCase().trim();
+      const semail = (staff.email || "").toLowerCase().trim();
+      const sempId = (staff.empId || "").toLowerCase().trim();
+
       if (sid && state.allTodayAttendance[sid]) {
         return state.allTodayAttendance[sid];
       }
-      const foundDoc = state.allTodayAttendanceList.find(
-        rec => (rec.staffId || "").toLowerCase().trim() === sid
-      );
+      const foundDoc = state.allTodayAttendanceList.find(rec => {
+        const rSid = (rec.staffId || "").toLowerCase().trim();
+        const rEmail = (rec.email || "").toLowerCase().trim();
+        const rEmpId = (rec.empId || "").toLowerCase().trim();
+        return (sid && rSid === sid) ||
+               (semail && rEmail === semail) ||
+               (sempId && rEmpId === sempId);
+      });
       return foundDoc || {};
     }
 
-    function getClaimedIncentiveTotalForStaff(staff) {
+    function getClaimedIncentiveTotalForStaff(staff, monthFilter = null) {
       if (!staff) return 0;
       return state.tasks
-        .filter(t => doesTaskMatchStaff(t, staff) && Number(t.incentive) > 0 && (t.bossApproved || t.status === "Completed"))
+        .filter(t => {
+          const matchesStaff = doesTaskMatchStaff(t, staff);
+          const isApproved = Number(t.incentive) > 0 && (t.bossApproved || t.status === "Completed");
+          const matchesMonth = !monthFilter || (t.date || "").startsWith(monthFilter);
+          return matchesStaff && isApproved && matchesMonth;
+        })
         .reduce((sum, t) => sum + Number(t.incentive || 0), 0);
     }
 
@@ -2023,8 +2025,10 @@
       if (tabName === "salary") window.renderStaffSalarySlip();
     };
 
+    // Zohair gets Total Sale (₹) + Total Sticker; others get their department's exact primary metric
     function renderAutoDeptMetricInputs() {
-      const dept = state.profile.dept;
+      const p = state.profile;
+      const dept = p.dept;
       const box = document.getElementById("staff-dept-metric-fields");
       const subEl = document.getElementById("staff-auto-dept-subtitle");
 
@@ -2041,7 +2045,20 @@
         metricKey = "totalService";
       }
 
-      subEl.textContent = `Auto Department: ${dept} • Primary Metric: ${metricLabel}`;
+      subEl.textContent = p.id === "zohair"
+        ? `Auto Department: ${dept} • Metrics: Total Sale (₹) & Total Sticker`
+        : `Auto Department: ${dept} • Primary Metric: ${metricLabel}`;
+
+      const stickerHtml = p.id === "zohair"
+        ? `
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-800 mb-1">Total Sticker *</label>
+            <input id="staff-zohair-sticker-val" type="number" min="0" required value="0"
+              class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-900" />
+          </div>
+        `
+        : "";
+
       box.innerHTML = `
         <div class="sm:col-span-2">
           <label class="block text-xs font-bold text-slate-800 mb-1">${metricLabel} *</label>
@@ -2050,6 +2067,7 @@
           <input id="staff-auto-metric-label" type="hidden" value="${metricLabel}" />
           <input id="staff-auto-metric-key" type="hidden" value="${metricKey}" />
         </div>
+        ${stickerHtml}
       `;
     }
 
@@ -2108,8 +2126,13 @@
         ? d.autoBossTasks.join(" | ")
         : "None assigned";
 
+      const stickerLine = d.totalStickers !== undefined && d.totalStickers !== null
+        ? `<p class="font-bold text-gp-royal">Total Sticker: <span class="text-slate-900">${d.totalStickers}</span></p>`
+        : "";
+
       content.innerHTML = `
         <p class="font-bold text-gp-navy">${d.primaryMetricLabel || "Department Metric"}: <span class="text-slate-900">${d.primaryMetricValue ?? 0}</span></p>
+        ${stickerLine}
         <p><strong class="text-slate-700">Boss Assigned Tasks:</strong> ${bossTaskLines}</p>
         <p><strong class="text-slate-700">Additional Work:</strong> ${d.dailyReport || "--"}</p>
       `;
@@ -2381,13 +2404,15 @@
       const primaryMetricLabel = document.getElementById("staff-auto-metric-label").value;
       const primaryMetricKey = document.getElementById("staff-auto-metric-key").value;
       const primaryMetricValue = Number(document.getElementById("staff-auto-metric-val").value || 0);
+      const stickerInput = document.getElementById("staff-zohair-sticker-val");
+      const totalStickers = stickerInput ? Number(stickerInput.value || 0) : null;
       const dailyReport = document.getElementById("staff-daily-report-text").value.trim();
 
       const autoBossTasks = state.tasks
         .filter(t => doesTaskMatchStaff(t, state.profile))
         .map(t => `${t.title} [${t.status}]`);
 
-      await setDoc(doc(db, "attendance", `${today}_${state.profile.id}`), {
+      const payload = {
         date: today,
         month: getCurrentMonthISO(),
         staffId: state.profile.id,
@@ -2404,8 +2429,12 @@
         reportSubmittedAt: formatTime12(),
         reportSubmittedMs: Date.now(),
         updatedAt: serverTimestamp()
-      }, { merge: true });
+      };
+      if (totalStickers !== null) {
+        payload.totalStickers = totalStickers;
+      }
 
+      await setDoc(doc(db, "attendance", `${today}_${state.profile.id}`), payload, { merge: true });
       window.showToast("Report Submitted ✓", "Your daily report is saved with blue tick.", "success");
     };
 
@@ -2448,7 +2477,7 @@
       window.showToast("Learning Verified 🎓✓", isAutoVerified ? "Verified & saved." : "Submitted for Boss review.", "success");
     };
 
-    // ==================== CALENDAR, LEAVE/ADVANCE & SALARY SLIP ====================
+    // ==================== CALENDAR, LEAVE/ADVANCE & SALARY SLIP (WITH MONTH-WISE INCENTIVE) ====================
     window.renderStaffMonthlyCalendar = async function () {
       const monthStr = document.getElementById("staff-calendar-month-picker").value || getCurrentMonthISO();
       const qAtt = query(collection(db, "attendance"), where("staffId", "==", state.profile.id), where("month", "==", monthStr));
@@ -2573,11 +2602,8 @@
       const todayMyTasks = state.tasks.filter(t => doesTaskMatchStaff(t, p) && t.date === todayISO && Number(t.incentive) > 0);
       const totalTodayIncentive = todayMyTasks.reduce((sum, t) => sum + Number(t.incentive || 0), 0);
       const allApprovedByBoss = todayMyTasks.length > 0 && todayMyTasks.every(t => Boolean(t.bossApproved));
-      const claimedTillNow = getClaimedIncentiveTotalForStaff(p);
 
       document.getElementById("incentive-hero-amount").textContent = `₹${totalTodayIncentive.toLocaleString('en-IN')}`;
-      const claimedHeroEl = document.getElementById("incentive-hero-claimed-total");
-      if (claimedHeroEl) claimedHeroEl.textContent = `Total Claimed Incentive Till Now: ₹${claimedTillNow.toLocaleString('en-IN')}`;
 
       const badge = document.getElementById("incentive-hero-approval-badge");
       const note = document.getElementById("incentive-hero-counter-note");
@@ -2597,6 +2623,8 @@
       }
 
       const monthStr = document.getElementById("staff-slip-month-picker").value || getCurrentMonthISO();
+      const monthIncentiveTotal = getClaimedIncentiveTotalForStaff(p, monthStr);
+
       const customSal = state.salaryOverrides[p.id] || {};
       document.getElementById("slip-staff-info").textContent = `${p.name} (${p.empId}) • ${p.designation} • Month: ${monthStr}`;
 
@@ -2611,6 +2639,8 @@
       const pendingPayable = Math.max(0, base + loyaltyBonus - approvedAdvances - paidAmount);
 
       document.getElementById("slip-base-salary").textContent = `₹${base.toLocaleString('en-IN')}`;
+      const monthIncEl = document.getElementById("slip-month-incentive");
+      if (monthIncEl) monthIncEl.textContent = `₹${monthIncentiveTotal.toLocaleString('en-IN')}`;
       document.getElementById("slip-incentives").textContent = `+ ₹${loyaltyBonus.toLocaleString('en-IN')}`;
       document.getElementById("slip-deductions").textContent = `- ₹${(approvedAdvances + paidAmount).toLocaleString('en-IN')}`;
       document.getElementById("slip-net-payable").textContent = `₹${pendingPayable.toLocaleString('en-IN')}`;
@@ -2686,13 +2716,13 @@
       document.querySelectorAll(".boss-nav-btn").forEach(btn => {
         const active = btn.dataset.bossNav === tabName;
         btn.className = active
-          ? "boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-gp-blue text-white font-bold text-left"
-          : "boss-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition";
+          ? "boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gp-blue text-white font-bold text-left"
+          : "boss-nav-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/10 text-blue-100 text-left transition";
       });
       if (tabName === "override") window.renderBossOverrideList();
       if (tabName === "staffreport") window.loadBossStaffReportMonth();
       if (tabName === "breaks") renderBossLiveBreakStatus();
-      if (tabName === "analytics") renderBossAnalyticsChart();
+      if (tabName === "analytics") window.renderBossAnalyticsChart();
       if (tabName === "monthly") renderBossSalaryConfigTable();
       if (tabName === "directory") renderBossStaffDirectoryList();
       if (tabName === "personal") renderBossPersonalInfoDirectory();
@@ -2723,7 +2753,8 @@
         if (state.role === "boss" && state.firstAttendanceSnapshotDone) {
           docsList.forEach(rec => {
             const matchedStaff = state.staffList.find(
-              s => (s.id || "").toLowerCase() === (rec.staffId || "").toLowerCase()
+              s => (s.id || "").toLowerCase() === (rec.staffId || "").toLowerCase() ||
+                   (s.email || "").toLowerCase() === (rec.email || "").toLowerCase()
             );
             if (!matchedStaff) return;
 
@@ -2784,7 +2815,7 @@
         renderBossLiveBreakStatus();
         updateBossKpiCards();
         if (document.getElementById("boss-view-analytics") && !document.getElementById("boss-view-analytics").classList.contains("hidden")) {
-          renderBossAnalyticsChart();
+          window.renderBossAnalyticsChart();
         }
       });
     }
@@ -2930,6 +2961,37 @@
       document.getElementById("kpi-break-exceeded").textContent = breakExceeded;
       document.getElementById("kpi-pending-leaves").textContent = pendingLeaves;
       document.getElementById("kpi-pending-advances").textContent = pendingAdvances;
+
+      const leaveTag = document.getElementById("kpi-pending-leaves-tag");
+      if (leaveTag) {
+        leaveTag.textContent = pendingLeaves > 0 ? `${pendingLeaves} Action Needed →` : "Click to View →";
+      }
+      const advTag = document.getElementById("kpi-pending-advances-tag");
+      if (advTag) {
+        advTag.textContent = pendingAdvances > 0 ? `${pendingAdvances} Action Needed →` : "Click to View →";
+      }
+
+      // Sidebar unseen/pending badges
+      const totalPendingLA = pendingLeaves + pendingAdvances;
+      const sideLA = document.getElementById("badge-boss-pending-la");
+      if (sideLA) {
+        sideLA.textContent = totalPendingLA;
+        sideLA.classList.toggle("hidden", totalPendingLA === 0);
+      }
+
+      const pendingIncentiveApprovals = state.tasks.filter(t => Number(t.incentive) > 0 && !t.bossApproved).length;
+      const sideTasks = document.getElementById("badge-boss-pending-tasks");
+      if (sideTasks) {
+        sideTasks.textContent = pendingIncentiveApprovals;
+        sideTasks.classList.toggle("hidden", pendingIncentiveApprovals === 0);
+      }
+
+      const pendingLearnReviews = state.learningLogs.filter(l => l.status !== "Verified").length;
+      const sideLearn = document.getElementById("badge-boss-pending-learn");
+      if (sideLearn) {
+        sideLearn.textContent = pendingLearnReviews;
+        sideLearn.classList.toggle("hidden", pendingLearnReviews === 0);
+      }
     }
 
     window.renderBossLiveTable = function () {
@@ -2965,8 +3027,12 @@
           statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">✕ ${rec.status}</span>`;
         }
 
+        const stickerExtra = rec.totalStickers !== undefined && rec.totalStickers !== null
+          ? ` • Stickers: ${rec.totalStickers}`
+          : "";
+
         const reportText = rec.reportSubmitted
-          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">✓ Submitted</span> <span class="font-semibold text-slate-800">${rec.primaryMetricLabel || "Report"}: ${rec.primaryMetricValue ?? ""}</span>`
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-bold">✓ Submitted</span> <span class="font-semibold text-slate-800">${rec.primaryMetricLabel || "Report"}: ${rec.primaryMetricValue ?? ""}${stickerExtra}</span>`
           : `<span class="text-slate-400">No report yet</span>`;
 
         return `
@@ -3200,20 +3266,23 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-              ${filtered.map(r => `
-                <tr class="hover:bg-slate-50">
-                  <td class="p-3 font-bold text-slate-800">${r.date}</td>
-                  <td class="p-3 font-bold text-slate-900">${r.staffName} <span class="text-gp-royal">(${r.empId || ''})</span></td>
-                  <td class="p-3">${r.status || 'Pending'}</td>
-                  <td class="p-3 font-semibold text-emerald-700">${r.checkInTime || '--'}</td>
-                  <td class="p-3 font-semibold text-slate-700">${r.checkOutTime || '--'}</td>
-                  <td class="p-3 max-w-md">
-                    ${r.reportSubmitted
-                      ? `<span class="font-bold text-gp-navy">${r.primaryMetricLabel || "Metric"}: ${r.primaryMetricValue ?? 0}</span> — ${r.dailyReport || ""}`
-                      : `<span class="text-slate-400">No report submitted</span>`}
-                  </td>
-                </tr>
-              `).join("")}
+              ${filtered.map(r => {
+                const stkr = r.totalStickers !== undefined && r.totalStickers !== null ? ` • Stickers: ${r.totalStickers}` : "";
+                return `
+                  <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-bold text-slate-800">${r.date}</td>
+                    <td class="p-3 font-bold text-slate-900">${r.staffName} <span class="text-gp-royal">(${r.empId || ''})</span></td>
+                    <td class="p-3">${r.status || 'Pending'}</td>
+                    <td class="p-3 font-semibold text-emerald-700">${r.checkInTime || '--'}</td>
+                    <td class="p-3 font-semibold text-slate-700">${r.checkOutTime || '--'}</td>
+                    <td class="p-3 max-w-md">
+                      ${r.reportSubmitted
+                        ? `<span class="font-bold text-gp-navy">${r.primaryMetricLabel || "Metric"}: ${r.primaryMetricValue ?? 0}${stkr}</span> — ${r.dailyReport || ""}`
+                        : `<span class="text-slate-400">No report submitted</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
             </tbody>
           </table>
         `;
@@ -3458,12 +3527,6 @@
       if (state.role !== "staff" || !state.profile) return;
       const myTasks = state.tasks.filter(t => doesTaskMatchStaff(t, state.profile));
       const pending = myTasks.filter(t => t.status !== "Completed");
-      const claimedTillNow = getClaimedIncentiveTotalForStaff(state.profile);
-
-      const claimedPill = document.getElementById("staff-report-claimed-incentive-pill");
-      if (claimedPill) {
-        claimedPill.textContent = `🏆 Claimed Till Now: ₹${claimedTillNow.toLocaleString('en-IN')}`;
-      }
 
       const badge = document.getElementById("badge-staff-tasks");
       if (badge) {
@@ -3537,11 +3600,13 @@
             delete mergedMap[d.id];
           } else {
             const base = mergedMap[d.id] || {};
+            // Always preserve latest original Gmail IDs from DEFAULT_STAFF_DIRECTORY for the 19 core staff
             mergedMap[d.id] = {
               ...base,
               ...item,
-              id: item.id || d.id,
-              email: base.email || item.email
+              id: base.id || item.id || d.id,
+              email: base.email || item.email,
+              aliases: base.aliases || item.aliases
             };
           }
         });
@@ -3635,6 +3700,7 @@
               </div>
             `).join("");
           renderBossSalaryConfigTable();
+          updateBossKpiCards();
         }
       });
 
@@ -3678,6 +3744,7 @@
         snap.forEach(d => logs.push({ id: d.id, ...d.data() }));
         state.learningLogs = logs;
         renderLearningViews();
+        if (state.role === "boss") updateBossKpiCards();
       });
 
       onSnapshot(collection(db, "leaves"), (snap) => {
@@ -3831,10 +3898,22 @@
       }
 
       if (state.role === "boss") {
+        const pendingLeavesCount = state.leaves.filter(l => l.status === "Pending").length;
+        const pendingAdvancesCount = state.advances.filter(a => a.status === "Pending").length;
+
+        const leaveHeaderPill = document.getElementById("boss-leaves-pending-pill");
+        if (leaveHeaderPill) {
+          leaveHeaderPill.textContent = pendingLeavesCount > 0 ? `⏳ ${pendingLeavesCount} Pending Approval / Reject` : "0 Pending";
+        }
+        const advHeaderPill = document.getElementById("boss-advances-pending-pill");
+        if (advHeaderPill) {
+          advHeaderPill.textContent = pendingAdvancesCount > 0 ? `⏳ ${pendingAdvancesCount} Pending Approval / Reject` : "0 Pending";
+        }
+
         document.getElementById("boss-leaves-list").innerHTML = state.leaves.length === 0
           ? `<p class="text-xs text-slate-400">No leave requests.</p>`
           : state.leaves.map(l => `
-            <div class="p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div class="p-3.5 rounded-2xl border ${l.status === 'Pending' ? 'border-purple-300 bg-purple-50/40' : 'border-slate-200'} flex items-center justify-between gap-2 text-xs">
               <div>
                 <p class="font-bold text-slate-900">${l.staffName} (${l.empId || ''}) • ${l.type} (${l.date})</p>
                 <p class="text-slate-500">${l.reason}</p>
@@ -3851,7 +3930,7 @@
         document.getElementById("boss-advances-list").innerHTML = state.advances.length === 0
           ? `<p class="text-xs text-slate-400">No advance requests.</p>`
           : state.advances.map(a => `
-            <div class="p-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div class="p-3.5 rounded-2xl border ${a.status === 'Pending' ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200'} flex items-center justify-between gap-2 text-xs">
               <div>
                 <p class="font-bold text-slate-900">${a.staffName} (${a.empId || ''}) • ₹${a.amount}</p>
                 <p class="text-slate-500">${a.reason}</p>
@@ -3927,113 +4006,118 @@
       state.firstChatSnapshotDone = true;
     }
 
-    // ==================== 3-DIVISION EMPLOYEE LEADERBOARD GRAPHS (SALES, ACCESSORIES, SERVICE) ====================
-    function renderBossAnalyticsChart() {
-      const salesRanking = state.staffList
-        .filter(s => (s.dept === "New Department" || s.dept === "Pre-Owned Department") && s.id !== "zohair")
-        .map(s => {
-          const rec = findAttendanceRecordForStaff(s);
-          const val = Number(rec.primaryMetricValue || 0);
-          return {
-            label: `${s.name} (${s.empId}) • ${s.dept.replace(" Department", "")}`,
-            val
-          };
-        })
-        .sort((a, b) => b.val - a.val);
+    // ==================== SINGLE LARGE DEPARTMENT-SELECTOR GRAPH (TOTAL TILL NOW + EMPLOYEE DETAILS BELOW) ====================
+    window.renderBossAnalyticsChart = async function () {
+      const selectedDept = document.getElementById("boss-graph-dept-select")?.value || "SALES_ALL";
 
-      const accessoriesRanking = state.staffList
-        .filter(s => s.dept === "Accessories Department")
-        .map(s => {
-          const rec = findAttendanceRecordForStaff(s);
-          const val = Number(rec.primaryMetricValue || 0);
-          return {
-            label: `${s.name} (${s.empId}) • Accessories`,
-            val
-          };
-        })
-        .sort((a, b) => b.val - a.val);
+      // Load all submitted reports across attendance history to compute cumulative Total Till Now
+      const snap = await getDocs(query(collection(db, "attendance"), where("reportSubmitted", "==", true)));
+      const totalsByStaffId = {};
+      const totalsByEmail = {};
+      snap.forEach(d => {
+        const r = d.data();
+        const val = Number(r.primaryMetricValue || 0);
+        if (r.staffId) {
+          const k = r.staffId.toLowerCase();
+          totalsByStaffId[k] = (totalsByStaffId[k] || 0) + val;
+        }
+        if (r.email) {
+          const e = r.email.toLowerCase();
+          totalsByEmail[e] = (totalsByEmail[e] || 0) + val;
+        }
+      });
 
-      const serviceRanking = state.staffList
-        .filter(s => s.dept === "Service Center")
-        .map(s => {
-          const rec = findAttendanceRecordForStaff(s);
-          const val = Number(rec.primaryMetricValue || 0);
-          return {
-            label: `${s.name} (${s.empId}) • Service`,
-            val
-          };
-        })
-        .sort((a, b) => b.val - a.val);
+      let filteredStaff = [];
+      let datasetLabel = "Total Sale Till Now (₹)";
+      let unitPrefix = "₹";
+      let unitSuffix = "";
+      let barColor = "#1444A8";
 
-      const salesCanvas = document.getElementById("boss-sales-chart");
-      if (salesCanvas) {
-        if (state.salesChartInstance) state.salesChartInstance.destroy();
-        state.salesChartInstance = new Chart(salesCanvas, {
+      if (selectedDept === "SALES_ALL") {
+        filteredStaff = state.staffList.filter(s => s.dept === "New Department" || s.dept === "Pre-Owned Department");
+        datasetLabel = "Total Sale Till Now (₹)";
+      } else if (selectedDept === "Accessories Department") {
+        filteredStaff = state.staffList.filter(s => s.dept === "Accessories Department");
+        datasetLabel = "Total Accessories Amount Till Now (₹)";
+        barColor = "#059669";
+      } else if (selectedDept === "Service Center") {
+        filteredStaff = state.staffList.filter(s => s.dept === "Service Center");
+        datasetLabel = "Total Phones Serviced Till Now";
+        unitPrefix = "";
+        unitSuffix = " Phones";
+        barColor = "#D97706";
+      } else if (selectedDept === "Social Department") {
+        filteredStaff = state.staffList.filter(s => s.dept === "Social Department");
+        datasetLabel = "Total Videos Till Now";
+        unitPrefix = "";
+        unitSuffix = " Videos";
+        barColor = "#7C3AED";
+      } else {
+        filteredStaff = state.staffList.filter(s => s.dept === selectedDept);
+        datasetLabel = `${selectedDept} — Total Till Now`;
+      }
+
+      const ranked = filteredStaff.map(s => {
+        const sid = (s.id || "").toLowerCase();
+        const semail = (s.email || "").toLowerCase();
+        const totalVal = totalsByStaffId[sid] ?? totalsByEmail[semail] ?? 0;
+        return {
+          ...s,
+          totalVal,
+          chartLabel: `${s.name} (${s.empId})`
+        };
+      }).sort((a, b) => b.totalVal - a.totalVal);
+
+      const subEl = document.getElementById("boss-graph-subtitle");
+      if (subEl) {
+        subEl.textContent = `Showing ${ranked.length} staff • Ranked highest to lowest by ${datasetLabel}`;
+      }
+
+      const canvas = document.getElementById("boss-single-dept-chart");
+      if (canvas) {
+        if (state.singleDeptChartInstance) state.singleDeptChartInstance.destroy();
+        state.singleDeptChartInstance = new Chart(canvas, {
           type: "bar",
           data: {
-            labels: salesRanking.map(r => r.label),
+            labels: ranked.map(r => r.chartLabel),
             datasets: [{
-              label: "Total Sale (₹)",
-              data: salesRanking.map(r => r.val),
-              backgroundColor: "#1444A8",
-              borderRadius: 8
+              label: datasetLabel,
+              data: ranked.map(r => r.totalVal),
+              backgroundColor: barColor,
+              borderRadius: 10,
+              maxBarThickness: 48
             }]
           },
           options: {
-            indexAxis: "y",
             responsive: true,
             maintainAspectRatio: false,
-            scales: { x: { beginAtZero: true } }
+            scales: {
+              y: { beginAtZero: true }
+            }
           }
         });
       }
 
-      const accCanvas = document.getElementById("boss-accessories-chart");
-      if (accCanvas) {
-        if (state.accessoriesChartInstance) state.accessoriesChartInstance.destroy();
-        state.accessoriesChartInstance = new Chart(accCanvas, {
-          type: "bar",
-          data: {
-            labels: accessoriesRanking.map(r => r.label),
-            datasets: [{
-              label: "Accessories Amount (₹)",
-              data: accessoriesRanking.map(r => r.val),
-              backgroundColor: "#059669",
-              borderRadius: 8
-            }]
-          },
-          options: {
-            indexAxis: "y",
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { x: { beginAtZero: true } }
-          }
-        });
+      // Detailed Employee Name + Employee ID + Designation + Department + Total Till Now below the graphic
+      const breakdownBox = document.getElementById("boss-graph-employee-breakdown");
+      if (breakdownBox) {
+        breakdownBox.innerHTML = ranked.map((r, idx) => `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-gp-navy text-white font-bold text-[10px]">#${idx + 1}</span>
+                <p class="font-bold text-sm text-slate-900">${r.name} <span class="text-gp-royal">(${r.empId})</span></p>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-600 mt-0.5">${r.designation} • ${r.dept}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-[10px] font-semibold text-slate-400 uppercase">Total Till Now</p>
+              <p class="font-bold text-base text-gp-navy tabular-nums">${unitPrefix}${r.totalVal.toLocaleString('en-IN')}${unitSuffix}</p>
+            </div>
+          </div>
+        `).join("");
       }
-
-      const srvCanvas = document.getElementById("boss-service-chart");
-      if (srvCanvas) {
-        if (state.serviceChartInstance) state.serviceChartInstance.destroy();
-        state.serviceChartInstance = new Chart(srvCanvas, {
-          type: "bar",
-          data: {
-            labels: serviceRanking.map(r => r.label),
-            datasets: [{
-              label: "Total Phones Serviced",
-              data: serviceRanking.map(r => r.val),
-              backgroundColor: "#D97706",
-              borderRadius: 8
-            }]
-          },
-          options: {
-            indexAxis: "y",
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { x: { beginAtZero: true } }
-          }
-        });
-      }
-    }
+    };
 
     window.saveEmployeeOfTheMonth = async function () {
       const val = document.getElementById("boss-eotm-select").value;
