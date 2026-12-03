@@ -692,7 +692,6 @@
 
     </main>
   </div>
-  <!-- Firebase SDKs (Compat) -->
  <!-- Firebase SDKs (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -700,16 +699,16 @@
 
   <script>
     // =========================================================================
-    // 1. FIREBASE CONFIGURATION & INITIALIZATION (GALAXY POINT CRM)
+    // 1. FIREBASE CONFIGURATION & INITIALIZATION (GALAXY POINT STAFF)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyCsyv5BS4aqCQF9JlUPgCH4jewiWuewlDg",
-      authDomain: "galaxy-point-crm.firebaseapp.com",
-      projectId: "galaxy-point-crm",
-      storageBucket: "galaxy-point-crm.firebasestorage.app",
-      messagingSenderId: "524715744830",
-      appId: "1:524715744830:web:3de74eb19790a90b473b6f",
-      measurementId: "G-VYPVYZH8L2"
+      apiKey: "AIzaSyDj3UpL9JpHOIxb_cNIcj-bNV4MYzrF-K8",
+      authDomain: "galaxy-point-staff.firebaseapp.com",
+      projectId: "galaxy-point-staff",
+      storageBucket: "galaxy-point-staff.firebasestorage.app",
+      messagingSenderId: "593715005984",
+      appId: "1:593715005984:web:08e527b55bfb5331634a45",
+      measurementId: "G-XQYN844JTM"
     };
 
     if (!firebase.apps.length) {
@@ -876,7 +875,7 @@
       if (isIOS) {
         showToast("iPhone me Share button (↑) dabakar 'Add to Home Screen' select karein.", "info");
       } else {
-        showToast("Android Chrome menu (⋮) mein 'Install app' par tap karein (ensure sw.js & manifest.json are hosted).", "info");
+        showToast("Android Chrome menu (⋮) mein 'Install app' par tap karein (ensure sw.js is hosted).", "info");
       }
     }
 
