@@ -693,21 +693,23 @@
     </main>
   </div>
   <!-- Firebase SDKs (Compat) -->
+ <!-- Firebase SDKs (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
     // =========================================================================
-    // 1. FIREBASE CONFIGURATION & INITIALIZATION
+    // 1. FIREBASE CONFIGURATION & INITIALIZATION (GALAXY POINT CRM)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyD-PLACEHOLDER-REPLACE-WITH-YOUR-KEY",
-      authDomain: "galaxy-point-portal.firebaseapp.com",
-      projectId: "galaxy-point-portal",
-      storageBucket: "galaxy-point-portal.appspot.com",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:0000000000000000000000"
+      apiKey: "AIzaSyCsyv5BS4aqCQF9JlUPgCH4jewiWuewlDg",
+      authDomain: "galaxy-point-crm.firebaseapp.com",
+      projectId: "galaxy-point-crm",
+      storageBucket: "galaxy-point-crm.firebasestorage.app",
+      messagingSenderId: "524715744830",
+      appId: "1:524715744830:web:3de74eb19790a90b473b6f",
+      measurementId: "G-VYPVYZH8L2"
     };
 
     if (!firebase.apps.length) {
@@ -719,11 +721,11 @@
     // =========================================================================
     // 2. AUTHORIZED 19 STAFF DIRECTORY & BOSS CONFIG
     // =========================================================================
-   const BOSS_EMAILS = [
-  "jagdishboss@gmail.com",
-  "jagdish@galaxypoint.com",
-  "boss@galaxypoint.com"
-];
+    const BOSS_EMAILS = [
+      "jagdishboss@gmail.com",
+      "jagdish@galaxypoint.com",
+      "boss@galaxypoint.com"
+    ];
 
     const STAFF_DIRECTORY = [
       { id: "GP-001", empId: "GP-001", name: "SAHAB", dept: "New Department", role: "Sales Man", email: "siddiquishahaab@gmail.com", salary: 18000 },
@@ -740,7 +742,7 @@
       { id: "GP-012", empId: "GP-012", name: "SAYEYD SOHAIL", dept: "Social Department", role: "Social Media Manager", email: "sayyedsohail777s@gmail.com", salary: 25000 },
       { id: "GP-013", empId: "GP-013", name: "GUFFRAN", dept: "Social Department", role: "Video Editor", email: "gufranquiraishi05@gmail.com", salary: 19000 },
       { id: "GP-014", empId: "GP-014", name: "VISHAL", dept: "Accountant", role: "Accountant", email: "vishalgehlot1442@gmail.com", salary: 23000 },
-      { id: "GP-015", empId: "GP-015", name: "RUTIK", dept: "Backend", "role": "All Rounder", email: "rutik555@gmail.com", salary: 17000 },
+      { id: "GP-015", empId: "GP-015", name: "RUTIK", dept: "Backend", role: "All Rounder", email: "rutik555@gmail.com", salary: 17000 },
       { id: "GP-016", empId: "GP-016", name: "NARESH", dept: "Accessories Department", role: "Accessories", email: "nitindahiya8696@gmail.com", salary: 17500 },
       { id: "GP-017", empId: "GP-017", name: "MAHINDRA", dept: "Accessories Department", role: "Accessories", email: "manishparmar1408@gmail.com", salary: 17500 },
       { id: "GP-018", empId: "GP-018", name: "ARVIND", dept: "Accessories Department", role: "Accessories", email: "praveensolanki683@gmail.com", salary: 17500 },
@@ -750,7 +752,6 @@
     // =========================================================================
     // 3. EXACT LOCATION ZONES (GALAXY POINT & HAVELI + REVERSE GEOCODING)
     // =========================================================================
-    // Update exact lat/lng & radiusMeters if needed
     const VERIFIED_ZONES = [
       { name: "Galaxy Point (Main Shop)", lat: 19.0330, lng: 73.0297, radiusMeters: 250 },
       { name: "Haveli", lat: 19.0410, lng: 73.0350, radiusMeters: 250 }
@@ -769,7 +770,6 @@
     }
 
     async function resolveExactCheckInLocation(lat, lng) {
-      // 1. Check verified zones (Galaxy Point / Haveli)
       for (const z of VERIFIED_ZONES) {
         const dist = Math.round(calcDistanceMeters(lat, lng, z.lat, z.lng));
         if (dist <= z.radiusMeters) {
@@ -781,7 +781,6 @@
         }
       }
 
-      // 2. Reverse geocode exact street/locality/area name
       try {
         const res = await fetch(
           `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`,
@@ -849,12 +848,18 @@
       setTimeout(() => { if (el.parentElement) el.remove(); }, 6000);
     }
 
-    // Direct PWA Install Handler (Android & iPhone)
+    // Service Worker Registration for Android Direct Install Support
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       const sub = document.getElementById("install-subtext");
-      if (sub) sub.textContent = "Tap Install App to add directly to phone";
+      if (sub) sub.textContent = "Tap Install App to install directly on Android";
     });
 
     async function triggerPWAInstall() {
@@ -871,11 +876,10 @@
       if (isIOS) {
         showToast("iPhone me Share button (↑) dabakar 'Add to Home Screen' select karein.", "info");
       } else {
-        showToast("Chrome menu (⋮) mein jaakar 'Install app' ya 'Add to Home screen' tap karein.", "info");
+        showToast("Android Chrome menu (⋮) mein 'Install app' par tap karein (ensure sw.js & manifest.json are hosted).", "info");
       }
     }
 
-    // Live Clock
     setInterval(() => {
       const now = new Date();
       const clk = document.getElementById("staff-live-clock");
@@ -1009,7 +1013,7 @@
     }
 
     // =========================================================================
-    // 6. STAFF FUNCTIONALITY (LOCATION, BREAKS, REPORT, MULTI-DAY LEAVE, TASKS)
+    // 6. STAFF FUNCTIONALITY
     // =========================================================================
     function initStaffProfileUI() {
       if (!currentProfile) return;
@@ -1017,7 +1021,6 @@
       document.getElementById("staff-header-empid").textContent = currentProfile.empId;
       document.getElementById("staff-header-role").textContent = `${currentProfile.dept} • ${currentProfile.role}`;
 
-      // Set default leave dates to today
       const t = todayKey();
       const fromEl = document.getElementById("leave-from-date");
       const toEl = document.getElementById("leave-to-date");
@@ -1025,7 +1028,6 @@
       if (toEl && !toEl.value) toEl.value = t;
       updateLeaveDaysCount();
 
-      // Dynamic Daily Report fields (Zohair gets sticker count too)
       const dynBox = document.getElementById("staff-dynamic-metrics");
       let html = `
         <div>
@@ -1192,7 +1194,6 @@
       showToast("Daily Report submit ho gayi hai!", "success");
     }
 
-    // Multi-Day Leave Helper (1 to 15+ Days)
     function updateLeaveDaysCount() {
       const fromVal = document.getElementById("leave-from-date")?.value;
       const toVal = document.getElementById("leave-to-date")?.value;
@@ -1268,12 +1269,10 @@
       }).join("");
     }
 
-    // Strict Individual Task Matching (Naresh gets ONLY Naresh's individual task, never Arvind)
     function isTaskAssignedToStaff(task, profile) {
       if (!task || !profile) return false;
       if (task.targetType === "all") return true;
       if (task.targetType === "dept") return task.targetDept === profile.dept;
-      // Individual task: strictly match staffId, empId, or email ONLY
       return (
         (task.targetStaffId && task.targetStaffId === profile.id) ||
         (task.targetEmpId && task.targetEmpId === profile.empId) ||
@@ -1393,7 +1392,7 @@
     }
 
     // =========================================================================
-    // 7. BOSS COMMAND CENTER (EXACT LOCATION, ONE-CLICK INCENTIVE, STAFF LOG)
+    // 7. BOSS COMMAND CENTER
     // =========================================================================
     function populateBossSelectors() {
       const taskSelect = document.getElementById("boss-task-target");
@@ -1496,7 +1495,6 @@
       showToast("Sabhi active breaks reset kar diye gaye hain.", "success");
     }
 
-    // Assign Task (Strict Individual vs Department vs All)
     async function handleBossAssignTask(e) {
       e.preventDefault();
       const selVal = document.getElementById("boss-task-target").value;
@@ -1540,7 +1538,6 @@
       showToast("Task assign ho gaya hai!", "success");
     }
 
-    // Dedicated One-Click Daily Staff Incentive Approval Section
     function renderBossIncentiveApproval() {
       const box = document.getElementById("boss-incentive-approval-list");
       if (!box) return;
@@ -1603,7 +1600,6 @@
       showToast(`${st.name} (${st.empId}) ka ₹${approvedSum.toLocaleString("en-IN")} incentive approve ho gaya!`, "success");
     }
 
-    // Staff-Wise Task & Incentive Log (Particular Staff View)
     function renderBossStaffTaskHistory() {
       const selId = document.getElementById("boss-staff-history-filter")?.value;
       const summaryEl = document.getElementById("boss-staff-history-summary");
