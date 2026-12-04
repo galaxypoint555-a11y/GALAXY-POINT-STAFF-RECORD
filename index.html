@@ -1648,7 +1648,7 @@
 
     // Exact Verified Zones: Galaxy Point & Haveli
     const VERIFIED_ZONES = [
-      { name: "Galaxy Point", lat: 19.0473, lng: 73.0699, radiusMeters: 300 },
+      { name: "Galaxy Point", lat: 19.046360, lng: 73.072681, radiusMeters: 300 },
       { name: "Haveli", lat: 19.0410, lng: 73.0350, radiusMeters: 300 }
     ];
     const BOSS_EMAILS = ["jagdishboss@galaxypoint.com", "jagdishboss@gmail.com"];
@@ -2276,7 +2276,7 @@
     function renderAutoBossDepartmentTasksSummary() {
       const box = document.getElementById("staff-auto-boss-tasks-summary");
       if (!box || !state.profile) return;
-      const deptTasks = state.tasks.filter(t => doesTaskMatchStaff(t, state.profile));
+      const deptTasks = getMyTodayTasks();
       if (deptTasks.length === 0) {
         box.textContent = "No tasks assigned by Boss today.";
         return;
@@ -2285,7 +2285,9 @@
     }
 
     function startLiveClocks() {
+      const openedOn = getTodayISO();
       setInterval(() => {
+        if (getTodayISO() !== openedOn) return window.location.reload(); // new day: start fresh
         const now = new Date();
         const nowStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
         const staffClock = document.getElementById("staff-live-clock");
@@ -2560,7 +2562,7 @@
       }
       if (d.checkOutTime) return;
 
-      const myPendingTasks = state.tasks.filter(t => doesTaskMatchStaff(t, state.profile) && t.status !== "Completed");
+      const myPendingTasks = getMyTodayTasks().filter(t => t.status !== "Completed");
       const hasReport = Boolean(d.reportSubmitted);
 
       document.getElementById("checkout-checklist-summary").innerHTML = `
@@ -2629,8 +2631,7 @@
       const totalStickers = stickerInput ? Number(stickerInput.value || 0) : null;
       const dailyReport = document.getElementById("staff-daily-report-text").value.trim();
 
-      const autoBossTasks = state.tasks
-        .filter(t => doesTaskMatchStaff(t, state.profile))
+      const autoBossTasks = getMyTodayTasks()
         .map(t => `${t.title} [${t.status}]`);
 
       const payload = {
@@ -3996,9 +3997,15 @@
         `).join("");
     };
 
+    // Staff sees only today's tasks; older ones stay saved for the Boss
+    function getMyTodayTasks() {
+      const today = getTodayISO();
+      return state.tasks.filter(t => t.date === today && doesTaskMatchStaff(t, state.profile));
+    }
+
     function renderStaffTasksList() {
       if (state.role !== "staff" || !state.profile) return;
-      const myTasks = state.tasks.filter(t => doesTaskMatchStaff(t, state.profile));
+      const myTasks = getMyTodayTasks();
       const pending = myTasks.filter(t => t.status !== "Completed");
 
       const badge = document.getElementById("badge-staff-tasks");
@@ -4011,7 +4018,7 @@
       if (!taskBox) return;
 
       taskBox.innerHTML = myTasks.length === 0
-        ? `<p class="text-xs text-slate-400">No tasks assigned yet.</p>`
+        ? `<p class="text-xs text-slate-400">No tasks assigned today.</p>`
         : myTasks.map(t => {
           const hasInc = Number(t.incentive) > 0;
           const cardCls = hasInc
@@ -4136,7 +4143,7 @@
         state.tasks = list;
 
         if (state.role === "staff" && state.profile) {
-          const myTasks = list.filter(t => doesTaskMatchStaff(t, state.profile));
+          const myTasks = list.filter(t => t.date === getTodayISO() && doesTaskMatchStaff(t, state.profile));
 
           if (state.firstTaskSnapshotDone) {
             myTasks.forEach(t => {
