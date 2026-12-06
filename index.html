@@ -1034,6 +1034,10 @@
 
           <!-- BOSS VIEW 2: TASKS, ONE-CLICK INCENTIVE APPROVAL, STAFF HISTORY & STORE BROADCAST -->
           <div id="boss-view-tasks" class="hidden space-y-5 animate-view">
+            <div id="boss-clear-test-box" class="p-4 rounded-2xl bg-red-50 border border-red-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <p class="font-semibold text-red-800">Clear testing data (tasks, incentives and daily reports up to 05 Dec 2026). Attendance and salary records are kept.</p>
+              <button type="button" onclick="window.clearTestData()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold">🗑 Clear Test Data</button>
+            </div>
             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs">
               <div class="flex items-center gap-3 mb-4">
                 <div class="w-11 h-11 rounded-2xl bg-blue-100 text-gp-blue flex items-center justify-center text-xl">📣</div>
@@ -1100,8 +1104,8 @@
               <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-2xs flex flex-col">
                 <div class="flex items-center justify-between mb-4">
                   <div>
-                    <h3 class="font-bold text-base text-slate-900">📋 Tasks &amp; Boss Incentive Approval</h3>
-                    <p class="text-xs text-slate-500">Approve incentives so staff can collect payment from Vishal</p>
+                    <h3 class="font-bold text-base text-slate-900">📋 Today&#39;s Tasks &amp; Incentives</h3>
+                    <p class="text-xs text-slate-500">Visible from 11 AM to 12 AM. Past records are in Staff Report</p>
                   </div>
                   <span id="boss-tasks-count-pill" class="px-3 py-1 rounded-full bg-blue-50 text-gp-royal text-xs font-bold tabular-nums">0 Tasks</span>
                 </div>
@@ -1115,9 +1119,9 @@
                 <div class="flex items-center justify-between mb-4">
                   <div>
                     <h3 class="font-bold text-base text-slate-900">💸 Daily Staff Incentive Approval</h3>
-                    <p class="text-xs text-slate-500">One-click approval of total incentive earned today per staff</p>
+                    <p class="text-xs text-slate-500">Approve or reject each incentive</p>
                   </div>
-                  <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold">One-Click</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold">Approval</span>
                 </div>
                 <div id="boss-daily-staff-incentive-list" class="space-y-2.5 overflow-y-auto max-h-96"></div>
               </div>
@@ -1850,7 +1854,7 @@
       return state.tasks
         .filter(t => {
           const matchesStaff = doesTaskMatchStaff(t, staff);
-          const isApproved = Number(t.incentive) > 0 && (t.bossApproved || t.status === "Completed");
+          const isApproved = Number(t.incentive) > 0 && !t.bossRejected && (t.bossApproved || t.status === "Completed");
           const matchesMonth = !monthFilter || (t.date || "").startsWith(monthFilter);
           return matchesStaff && isApproved && matchesMonth;
         })
@@ -2286,8 +2290,10 @@
 
     function startLiveClocks() {
       const openedOn = getTodayISO();
+      const openedInWindow = isTaskWindowOpen();
       setInterval(() => {
         if (getTodayISO() !== openedOn) return window.location.reload(); // new day: start fresh
+        if (!openedInWindow && isTaskWindowOpen()) return window.location.reload(); // 11 AM: show today's tasks
         const now = new Date();
         const nowStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
         const staffClock = document.getElementById("staff-live-clock");
@@ -2858,7 +2864,7 @@
       const dateDayLabel = now.toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
       document.getElementById("incentive-hero-date-day").textContent = dateDayLabel;
 
-      const todayMyTasks = state.tasks.filter(t => doesTaskMatchStaff(t, p) && t.date === todayISO && Number(t.incentive) > 0);
+      const todayMyTasks = isTaskWindowOpen() ? state.tasks.filter(t => doesTaskMatchStaff(t, p) && t.date === todayISO && Number(t.incentive) > 0) : [];
       const totalTodayIncentive = todayMyTasks.reduce((sum, t) => sum + Number(t.incentive || 0), 0);
       const allApprovedByBoss = todayMyTasks.length > 0 && todayMyTasks.every(t => Boolean(t.bossApproved));
 
@@ -2871,6 +2877,10 @@
         badge.textContent = "No Incentive Assigned Today";
         badge.className = "px-4 py-2 rounded-2xl bg-white/15 text-blue-100 text-xs sm:text-sm font-bold";
         note.textContent = "Completed incentive tasks appear here for Jagdish Boss approval.";
+      } else if (todayMyTasks.some(t => t.bossRejected)) {
+        badge.textContent = "✕ Some Incentive Not Approved";
+        badge.className = "px-4 py-2 rounded-2xl bg-red-500 text-white text-xs sm:text-sm font-bold";
+        note.textContent = "Please speak to Jagdish Boss about the incentive that was not approved.";
       } else if (allApprovedByBoss) {
         badge.textContent = "✓ Approved by Jagdish Boss • Ready to Collect";
         badge.className = "px-4 py-2 rounded-2xl bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-md";
@@ -3153,6 +3163,7 @@
         const priorSec = rec.totalBreakSeconds || ((rec.totalBreakMinutes || 0) * 60);
         const elapsedSec = open ? Math.max(0, Math.floor((Date.now() - open.startMs) / 1000)) : 0;
         const totalSec = priorSec + elapsedSec;
+        const fmt = sec => `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`;
         const minsSoFar = Math.floor(totalSec / 60);
         const secsSoFar = totalSec % 60;
 
@@ -3171,8 +3182,10 @@
               </span>
             </div>
             <div class="text-right">
-              <p class="text-[11px] font-semibold text-slate-500">Break So Far</p>
+              <p class="text-[11px] font-semibold text-slate-500">Total Break Today</p>
               <p data-brk-time="${s.id}" class="font-bold text-base text-slate-900 tabular-nums">${minsSoFar}m ${String(secsSoFar).padStart(2, '0')}s</p>
+              <p class="text-[11px] text-slate-500">Breaks taken: <strong>${sessions.length || (open ? 1 : 0)}</strong></p>
+              ${open ? `<p class="text-[11px] font-bold text-amber-700">Current break:</p><p data-brk-time="cur-${s.id}" class="font-bold text-amber-700 tabular-nums">${fmt(elapsedSec)}</p>` : ""}
               ${open ? `<button type="button" onclick="window.resetStaffBreak('${s.id}', false)" class="mt-1.5 block ml-auto px-3 py-1.5 rounded-xl bg-red-600 text-white font-bold">⏹ End Break</button>` : ""}
               ${open || totalSec > 0 ? `<button type="button" onclick="window.resetStaffBreak('${s.id}', true)" class="mt-1.5 block ml-auto px-3 py-1.5 rounded-xl bg-white text-red-700 border border-red-200 font-bold">🔄 Reset Today's Break</button>` : ""}
             </div>
@@ -3290,7 +3303,7 @@
         sideLA.classList.toggle("hidden", totalPendingLA === 0);
       }
 
-      const pendingIncentiveApprovals = state.tasks.filter(t => Number(t.incentive) > 0 && !t.bossApproved).length;
+      const pendingIncentiveApprovals = state.tasks.filter(t => Number(t.incentive) > 0 && !t.bossApproved && !t.bossRejected && (t.date === getTodayISO() || t.status === "Completed")).length;
       const sideTasks = document.getElementById("badge-boss-pending-tasks");
       if (sideTasks) {
         sideTasks.textContent = pendingIncentiveApprovals;
@@ -3633,7 +3646,7 @@
           <p><strong class="text-slate-700">Sale / Metric:</strong> ${rec.reportSubmitted ? `${esc(rec.primaryMetricLabel || "Metric")}: <strong>${esc(rec.primaryMetricValue ?? 0)}</strong>${stickers}` : "--"}</p>
           <div>
             <p class="font-bold text-slate-700">Assigned Tasks: ${tasks.length ? `${done}/${tasks.length} completed` : "No tasks assigned on this date"}</p>
-            ${tasks.map(t => `<p class="mt-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === "Completed" ? 'bg-emerald-100 text-emerald-800' : 'bg-red-50 text-red-700'}">${t.status === "Completed" ? "✓ Completed" : "✕ Not Completed"}</span> ${esc(t.title)}${Number(t.incentive) > 0 ? ` • ₹${esc(t.incentive)}${t.bossApproved ? " (Approved)" : ""}` : ""}</p>`).join("")}
+            ${tasks.map(t => `<p class="mt-1"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === "Completed" ? 'bg-emerald-100 text-emerald-800' : 'bg-red-50 text-red-700'}">${t.status === "Completed" ? "✓ Completed" : "✕ Not Completed"}</span> ${esc(t.title)}${Number(t.incentive) > 0 ? ` • ₹${esc(t.incentive)}${t.bossApproved ? " (Approved)" : t.bossRejected ? " (Not Approved)" : ""}` : ""}</p>`).join("")}
           </div>
           <p class="whitespace-pre-wrap"><strong class="text-slate-700">Additional Work:</strong> ${esc(rec.dailyReport || "--")}</p>
           ${rec.bossRemark ? `<p><strong class="text-slate-700">Boss Remark:</strong> ${esc(rec.bossRemark)}</p>` : ""}
@@ -3889,7 +3902,7 @@
 
       document.getElementById("boss-task-title").value = "";
       document.getElementById("boss-task-incentive").value = "0";
-      window.showToast("Task Assigned 🚀", `Sent to ${matchedStaff ? matchedStaff.name : targetId} & visible immediately.`, "success");
+      window.showToast("Task Assigned 🚀", `Sent to ${matchedStaff ? matchedStaff.name : targetId} ${isTaskWindowOpen() ? "& visible now." : "• will appear at 11 AM."}`, "success");
     };
 
     window.toggleTaskComplete = async function (taskId, currentStatus) {
@@ -3899,9 +3912,41 @@
       });
     };
 
-    window.approveIncentiveByBoss = async function (taskId, currentApproved) {
-      await updateDoc(doc(db, "tasks", taskId), { bossApproved: !currentApproved });
-      window.showToast("Incentive Status Updated", !currentApproved ? "Approved for counter collection." : "Marked pending.", "success");
+    window.clearTestData = async function () {
+      const CUTOFF = "2026-12-05";
+      if (state.role !== "boss") return;
+      if ((prompt("This permanently deletes all tasks, incentives and daily reports up to 05 Dec 2026. A backup file will download first. Type DELETE to continue.") || "").trim() !== "DELETE") return;
+      try {
+        const tasks = (await getDocs(collection(db, "tasks"))).docs.filter(d => (d.data().date || "") <= CUTOFF);
+        const reports = (await getDocs(query(collection(db, "attendance"), where("date", "<=", CUTOFF)))).docs
+          .filter(d => { const r = d.data(); return r.reportSubmitted || r.dailyReport || r.bossRemark; });
+        const backup = JSON.stringify({ tasks: tasks.map(d => ({ id: d.id, ...d.data() })), reports: reports.map(d => ({ id: d.id, ...d.data() })) }, null, 2);
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([backup], { type: "application/json" }));
+        link.download = "GalaxyPoint_test_data_backup.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        for (const d of tasks) await deleteDoc(doc(db, "tasks", d.id));
+        for (const d of reports) {
+          await setDoc(doc(db, "attendance", d.id), {
+            reportSubmitted: false, reportSubmittedAt: "", reportSubmittedMs: 0, dailyReport: "", bossRemark: "",
+            primaryMetricLabel: "", primaryMetricKey: "", primaryMetricValue: 0, totalStickers: null, autoBossTasks: []
+          }, { merge: true });
+        }
+        window.showToast("Test Data Cleared", `${tasks.length} tasks and ${reports.length} reports removed.`, "success");
+      } catch (e) {
+        window.showToast("Clear Failed", "Some data could not be deleted. Check connection and Firebase permissions.", "error");
+      }
+    };
+
+    window.decideIncentive = async function (taskId, approve) {
+      try {
+        await updateDoc(doc(db, "tasks", taskId), { bossApproved: approve, bossRejected: !approve });
+        window.showToast("Incentive Updated", approve ? "Approved for counter collection." : "Marked as not approved.", approve ? "success" : "info");
+      } catch (e) {
+        window.showToast("Update Failed", "Check your connection and try again.", "error");
+      }
     };
 
     window.approveDailyStaffIncentiveOneClick = async function (staffId) {
@@ -3909,7 +3954,7 @@
       if (!staff) return;
       const todayISO = getTodayISO();
       const pendingTasks = state.tasks.filter(
-        t => doesTaskMatchStaff(t, staff) && t.date === todayISO && Number(t.incentive) > 0 && !t.bossApproved
+        t => doesTaskMatchStaff(t, staff) && t.date === todayISO && Number(t.incentive) > 0 && !t.bossApproved && !t.bossRejected
       );
       if (pendingTasks.length === 0) return;
 
@@ -3927,38 +3972,34 @@
       const box = document.getElementById("boss-daily-staff-incentive-list");
       if (!box) return;
       const todayISO = getTodayISO();
+      const undecided = t => !t.bossApproved && !t.bossRejected;
 
-      box.innerHTML = state.staffList.map(s => {
-        const todayTasks = state.tasks.filter(
-          t => doesTaskMatchStaff(t, s) && t.date === todayISO && Number(t.incentive) > 0
-        );
-        const totalToday = todayTasks.reduce((sum, t) => sum + Number(t.incentive || 0), 0);
-        const pendingToday = todayTasks
-          .filter(t => !t.bossApproved)
-          .reduce((sum, t) => sum + Number(t.incentive || 0), 0);
-
+      const cards = state.staffList.map(s => {
+        // today's incentives, plus older completed ones still waiting for a decision
+        const items = state.tasks.filter(t => doesTaskMatchStaff(t, s) && Number(t.incentive) > 0 &&
+          ((t.date === todayISO && isTaskWindowOpen()) || (t.date < todayISO && t.status === "Completed" && undecided(t))));
+        if (!items.length) return "";
+        const pendingToday = items.filter(t => t.date === todayISO && undecided(t)).reduce((sum, t) => sum + Number(t.incentive), 0);
         return `
-          <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <p class="font-bold text-slate-900">${s.name} <span class="text-gp-royal">(${s.empId})</span> • <span class="text-slate-500 font-semibold">${s.designation}</span></p>
-              <p class="text-[11px] text-slate-600 mt-0.5">
-                Today's Incentive: <strong>₹${totalToday.toLocaleString("en-IN")}</strong>
-                ${pendingToday > 0 ? ` • <span class="text-amber-700 font-bold">Pending: ₹${pendingToday.toLocaleString("en-IN")}</span>` : ""}
-              </p>
+          <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-slate-900">${s.name} <span class="text-gp-royal">(${s.empId})</span></p>
+              ${pendingToday > 0 ? `<button type="button" onclick="window.approveDailyStaffIncentiveOneClick('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold shrink-0">Approve All ₹${pendingToday.toLocaleString("en-IN")}</button>` : ""}
             </div>
-            ${
-              pendingToday > 0
-                ? `<button type="button" onclick="window.approveDailyStaffIncentiveOneClick('${s.id}')"
-                    class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shrink-0">
-                    Approve ₹${pendingToday.toLocaleString("en-IN")}
-                  </button>`
-                : `<span class="px-3 py-1 rounded-xl ${totalToday > 0 ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-500"} font-bold shrink-0">
-                    ${totalToday > 0 ? "Approved ✓" : "₹0 Today"}
-                  </span>`
-            }
-          </div>
-        `;
+            ${items.map(t => `
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-800">${t.title} • ₹${t.incentive}</p>
+                  <p class="text-[11px] text-slate-500">${t.date === todayISO ? "Today" : t.date} • Work: <strong>${t.status === "Completed" ? "Completed" : "Not Completed"}</strong>${t.bossApproved ? ` • <strong class="text-emerald-700">Approved</strong>` : t.bossRejected ? ` • <strong class="text-red-700">Not Approved</strong>` : ""}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="window.decideIncentive('${t.id}', true)" class="px-3 py-1.5 rounded-xl font-bold ${t.bossApproved ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">✓ Approve</button>
+                  <button type="button" onclick="window.decideIncentive('${t.id}', false)" class="px-3 py-1.5 rounded-xl font-bold ${t.bossRejected ? 'bg-red-600 text-white' : 'bg-red-50 text-red-700 border border-red-200'}">✕ Not Approve</button>
+                </div>
+              </div>`).join("")}
+          </div>`;
       }).join("");
+      box.innerHTML = cards || `<p class="text-xs text-slate-400 text-center py-8">No incentives to approve.</p>`;
     };
 
     window.renderBossStaffTaskHistory = function () {
@@ -3991,15 +4032,19 @@
             </div>
             <div class="text-right shrink-0">
               <p class="font-bold text-slate-900">₹${Number(t.incentive || 0).toLocaleString("en-IN")}</p>
-              <p class="text-[11px] font-bold ${t.bossApproved ? "text-emerald-700" : "text-amber-700"}">${Number(t.incentive) > 0 ? (t.bossApproved ? "Approved ✓" : "Pending") : "Task Only"}</p>
+              <p class="text-[11px] font-bold ${t.bossApproved ? "text-emerald-700" : "text-amber-700"}">${Number(t.incentive) > 0 ? (t.bossApproved ? "Approved ✓" : t.bossRejected ? "Not Approved" : "Pending") : "Task Only"}</p>
             </div>
           </div>
         `).join("");
     };
 
-    // Staff sees only today's tasks; older ones stay saved for the Boss
+    // Assigned work is visible from 11 AM to midnight; records stay in Staff Report
+    const TASK_START_HOUR = 11;
+    function isTaskWindowOpen() { return new Date().getHours() >= TASK_START_HOUR; }
+
     function getMyTodayTasks() {
       const today = getTodayISO();
+      if (!isTaskWindowOpen()) return [];
       return state.tasks.filter(t => t.date === today && doesTaskMatchStaff(t, state.profile));
     }
 
@@ -4143,7 +4188,7 @@
         state.tasks = list;
 
         if (state.role === "staff" && state.profile) {
-          const myTasks = list.filter(t => t.date === getTodayISO() && doesTaskMatchStaff(t, state.profile));
+          const myTasks = getMyTodayTasks();
 
           if (state.firstTaskSnapshotDone) {
             myTasks.forEach(t => {
@@ -4165,19 +4210,18 @@
         }
 
         if (state.role === "boss") {
-          document.getElementById("boss-tasks-count-pill").textContent = `${list.length} Tasks`;
-          document.getElementById("boss-tasks-tracker-list").innerHTML = list.length === 0
-            ? `<p class="text-xs text-slate-400 text-center py-8">No tasks assigned yet.</p>`
-            : list.map(t => `
+          const todays = list.filter(t => t.date === getTodayISO());
+          const visible = isTaskWindowOpen() ? todays : [];
+          document.getElementById("boss-tasks-count-pill").textContent = `${visible.length} Tasks`;
+          document.getElementById("boss-tasks-tracker-list").innerHTML = visible.length === 0
+            ? `<p class="text-xs text-slate-400 text-center py-8">${!isTaskWindowOpen() && todays.length ? `${todays.length} task(s) saved. They will appear at 11 AM.` : "No tasks assigned today."}</p>`
+            : visible.map(t => `
               <div class="p-3.5 rounded-2xl border ${Number(t.incentive) > 0 ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200'} flex items-center justify-between gap-2 text-xs">
                 <div>
                   <p class="font-bold text-slate-900">${t.title}</p>
                   <p class="text-[11px] text-slate-500">To: <strong>${t.targetName || t.targetId}</strong> • Status: <strong>${t.status}</strong></p>
                 </div>
-                ${Number(t.incentive) > 0 ? `
-                  <button type="button" onclick="window.approveIncentiveByBoss('${t.id}', ${Boolean(t.bossApproved)})" class="px-3 py-1.5 rounded-xl font-bold ${t.bossApproved ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-slate-950'}">
-                    ${t.bossApproved ? `✓ Approved (₹${t.incentive})` : `Approve ₹${t.incentive}`}
-                  </button>` : `<span class="font-bold text-emerald-700">${t.status}</span>`}
+                <span class="font-bold shrink-0 ${Number(t.incentive) > 0 ? 'text-amber-700' : 'text-slate-400'}">${Number(t.incentive) > 0 ? `₹${t.incentive}` : "No Incentive"}</span>
               </div>
             `).join("");
           window.renderBossDailyStaffIncentiveApproval();
