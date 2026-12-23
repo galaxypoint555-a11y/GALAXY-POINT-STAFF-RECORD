@@ -193,6 +193,113 @@
     @keyframes gpStars{ from{ transform:translateY(0); } to{ transform:translateY(-1600px); } }
     @media (prefers-reduced-motion:reduce){ .gp-bg i,.gp-bg b{ animation:none !important; } }
   </style>
+
+  <!-- ===== BOSS PANEL MOBILE INTERFACE (phones only; desktop is not affected. Delete this block to remove) ===== -->
+  <style id="gpm-mobile">
+    .gpm-bar,.gpm-sheet,.gpm-brand,.gpm-hero{display:none}
+    @keyframes gpmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+    @keyframes gpmFade{from{opacity:0}to{opacity:1}}
+    @media (max-width:1023.98px){
+      #boss-portal-view{background:#f1f4fb}
+      #boss-portal-view button,#boss-portal-view [onclick]{-webkit-tap-highlight-color:transparent}
+      #boss-portal-view button:active{transform:scale(.97)}
+
+      /* --- compact app bar --- */
+      #boss-portal-view header.gp-exec-banner{position:sticky;top:0;z-index:40;box-shadow:0 8px 20px -12px rgba(7,13,31,.7)}
+      #boss-portal-view header.gp-exec-banner>div{flex-wrap:nowrap;gap:8px;padding:10px 12px}
+      #boss-portal-view header>div>div:first-child{min-width:0;flex:1}
+      #boss-portal-view header>div>div:first-child>*:not(.gpm-brand){display:none}
+      #boss-portal-view header>div>div:last-child>[class~="sm:flex"]{display:none}
+      #boss-portal-view header button[onclick*="toggleProfileMenu"]{padding:4px;border-radius:14px}
+      #boss-portal-view header button[onclick*="toggleProfileMenu"] .text-left{display:none}
+      #boss-portal-view header button[onclick*="requestBrowserNotificationPermission"]{width:40px;height:40px;border-radius:14px}
+      #boss-portal-view #boss-profile-dropdown{top:50px}
+      .gpm-brand{display:flex;align-items:center;gap:10px;min-width:0}
+      .gpm-brand .gpm-logo{width:54px;height:38px;border-radius:12px;background:#fff;padding:4px 5px;object-fit:contain;flex:none;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+      .gpm-brand div{min-width:0}
+      .gpm-brand b{display:block;font-size:17px;line-height:1.15;font-weight:800;letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .gpm-brand small{display:block;font-size:10px;line-height:1.3;color:#f7d98b;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+      /* --- page area --- */
+      #boss-portal-view main{padding:14px 12px calc(104px + env(safe-area-inset-bottom))}
+      #boss-portal-view main .bg-white.rounded-3xl{padding:16px;border-radius:20px}
+      #boss-portal-view main h3{font-size:15px;line-height:1.3}
+      #boss-portal-view main button{min-height:40px}
+      #boss-portal-view main input:not([type=checkbox]):not([type=radio]),#boss-portal-view main select,#boss-portal-view main textarea{min-height:44px;font-size:15px}
+
+      /* --- home hero + quick actions --- */
+      #boss-portal-view:not([data-gpm-tab="live"]) .gpm-hero{display:none}
+      .gpm-hero{display:block;border-radius:22px;padding:16px 16px 14px;color:#fff;border:1px solid rgba(232,184,75,.4);box-shadow:var(--gp-shadow);
+        background:radial-gradient(circle at 92% 0,rgba(232,184,75,.3),transparent 46%),radial-gradient(circle at 0 120%,rgba(29,91,255,.4),transparent 55%),linear-gradient(125deg,#070d1f,#14295f)}
+      .gpm-hero p{margin:0}
+      .gpm-hero .gpm-hi{font-size:12px;font-weight:700;color:#f7d98b;letter-spacing:.06em;text-transform:uppercase}
+      .gpm-hero .gpm-nm{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+      .gpm-hero .gpm-dt{font-size:12px;color:#c3d0ee;margin-top:2px}
+      .gpm-qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+      .gpm-qa button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 8px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:10.5px;font-weight:700;min-height:0 !important}
+      .gpm-qa button svg{width:22px;height:22px;color:#f7d98b}
+
+      /* --- KPI cards --- */
+      #boss-portal-view #boss-dashboard-widgets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      #boss-portal-view #boss-dashboard-widgets>div{padding:12px;border-radius:16px;align-items:flex-start;gap:6px}
+      #boss-portal-view #boss-dashboard-widgets>div>div:last-child{width:30px;height:30px;font-size:14px;border-radius:10px}
+      #boss-portal-view #boss-dashboard-widgets p.text-xs{font-size:11px;line-height:1.25}
+      #boss-portal-view #boss-dashboard-widgets p.text-2xl{font-size:1.55rem;line-height:1.9rem}
+      #boss-portal-view #boss-dashboard-widgets span.truncate{max-width:100px}
+
+      /* --- tables become cards --- */
+      #boss-portal-view main table,#boss-portal-view main tbody{display:block;width:100%}
+      #boss-portal-view main thead{display:none}
+      #boss-portal-view main tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px;margin:0 0 10px;border:1px solid var(--gp-line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+      #boss-portal-view main tbody tr:hover{background:#fff}
+      #boss-portal-view main tbody td{display:block;padding:6px 0 !important;border:0 !important;min-width:0;word-break:break-word;text-align:left}
+      #boss-portal-view main tbody td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:2px}
+      #boss-portal-view main tbody td:first-child{grid-column:1/-1;font-size:14px;font-weight:700;padding-bottom:8px !important;border-bottom:1px dashed #e2e8f0 !important;margin-bottom:4px}
+      #boss-portal-view main tbody td:first-child::before{display:none !important}
+      #boss-portal-view main tbody td[colspan]{grid-column:1/-1;text-align:center}
+      #boss-portal-view main tbody td[colspan]::before{display:none !important}
+      #boss-portal-view main tbody td:last-child:not(:first-child):has(button){grid-column:1/-1}
+      #boss-portal-view main .overflow-x-auto{overflow-x:visible}
+
+      #boss-portal-view main select{max-width:100%}
+      #boss-staff-task-history-select{width:100%}
+
+      #boss-view-chat form input{min-width:0}
+      #boss-view-chat form button{flex:none}
+
+      /* --- chat fits the screen --- */
+      #boss-view-chat>div{height:calc(100dvh - 190px - env(safe-area-inset-bottom));min-height:380px}
+
+      /* --- popups open from the bottom --- */
+      body:has(#boss-portal-view:not(.hidden)) [id^="modal-"]{align-items:flex-end;padding:0}
+      body:has(#boss-portal-view:not(.hidden)) [id^="modal-"]>div{max-width:none;width:100%;border-radius:26px 26px 0 0;max-height:88dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:gpmUp .25s ease-out}
+      body:has(#boss-portal-view:not(.hidden)) #gp-toast-container{top:64px;left:8px;right:8px;max-width:none;width:auto}
+
+      /* --- bottom navigation --- */
+      .gpm-bar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;padding:6px;gap:2px;border-radius:26px;
+        background:rgba(9,16,38,.96);border:1px solid rgba(232,184,75,.3);box-shadow:0 18px 40px -14px rgba(7,13,31,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+      .gpm-bar button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;border:0;border-radius:20px;background:none;color:#9db0d8;font-size:10.5px;font-weight:700;transition:background .15s,color .15s}
+      .gpm-bar button svg{width:22px;height:22px}
+      .gpm-bar button.on{color:#101a38;background:linear-gradient(135deg,#f7d98b,#e8b84b);box-shadow:0 6px 14px -6px rgba(232,184,75,.8)}
+      .gpm-badge{display:none;position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center;border:2px solid #091026;box-sizing:content-box}
+      .gpm-badge.show{display:block}
+      .gpm-badge[data-tone="amber"]{background:#fbbf24;color:#101a38}
+
+      /* --- "More" sheet --- */
+      .gpm-sheet.open{display:block;position:fixed;inset:0;z-index:60}
+      .gpm-ov{position:absolute;inset:0;background:rgba(7,13,31,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:gpmFade .2s}
+      .gpm-pn{position:absolute;left:0;right:0;bottom:0;max-height:82dvh;overflow:auto;background:#f7f9ff;border-radius:28px 28px 0 0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));animation:gpmUp .25s ease-out;box-shadow:0 -20px 50px -20px rgba(7,13,31,.6)}
+      .gpm-grab{width:42px;height:5px;border-radius:3px;background:#cbd5e1;margin:2px auto 12px}
+      .gpm-pn h4{margin:0 0 12px;font-size:16px;font-weight:800;color:#0b1632}
+      .gpm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .gpm-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:18px;background:#fff;border:1px solid var(--gp-line);box-shadow:0 1px 2px rgba(15,23,42,.04);color:#1e293b;font-size:11.5px;font-weight:700;text-align:center;line-height:1.25}
+      .gpm-tile i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:15px;background:#e8efff;color:#1d4ed8;font-style:normal}
+      .gpm-tile i svg{width:22px;height:22px}
+      .gpm-tile.on{border-color:#e8b84b;background:#fff9e8}
+      .gpm-tile.out i{background:#fee2e2;color:#b91c1c}.gpm-tile.out{color:#b91c1c}
+      .gpm-tile .gpm-badge{top:6px;left:auto;right:8px;border-color:#fff}
+    }
+  </style>
 </head>
 
 <body class="min-h-screen bg-gp-ice text-slate-900 antialiased">
@@ -808,6 +915,12 @@
   </section>
   <!-- 3. JAGDISH BOSS EXECUTIVE COMMAND CENTER -->
   <section id="boss-portal-view" class="hidden min-h-screen bg-gp-ice text-slate-900">
+    <!-- Mobile-only bottom navigation and "More" sheet (hidden on desktop) -->
+    <nav class="gpm-bar" id="gpm-bar" aria-label="Boss Panel navigation"></nav>
+    <div class="gpm-sheet" id="gpm-sheet" role="dialog" aria-label="All sections">
+      <div class="gpm-ov" onclick="window.gpmCloseMore()"></div>
+      <div class="gpm-pn"><div class="gpm-grab"></div><h4>All Sections</h4><div class="gpm-grid" id="gpm-grid"></div></div>
+    </div>
     <div class="flex min-h-screen">
       <aside id="boss-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gradient-to-b from-[#071530] via-[#0B2249] to-[#0E2F73] text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl">
         <div>
@@ -4743,5 +4856,119 @@
       link.click();
     }
   </script>
+<script>
+/* Boss Panel mobile interface: only builds menus and labels, never changes data or app logic */
+(function () {
+  var root = document.getElementById("boss-portal-view");
+  if (!root) return;
+  var mq = window.matchMedia("(max-width: 1023.98px)");
+  var MAIN = ["live", "tasks", "staffreport", "breaks"];
+  var TITLES = { tasks: "Tasks & Incentives", override: "Attendance Override", staffreport: "Staff Report", breaks: "Live Breaks", monthly: "Salary & Holidays", leaves: "Leaves & Advances", learning: "Learning", analytics: "Analytics", directory: "Staff Directory", personal: "Personal Info", chat: "Team Chat", archive: "Archive" };
+  var SHORT = { live: "Home", tasks: "Tasks", staffreport: "Reports", breaks: "Breaks" };
+  var ICON_MORE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>';
+  var ICON_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>';
+  var items = [];
+  [].forEach.call(document.querySelectorAll("#boss-sidebar [data-boss-nav]"), function (b) {
+    var sp = b.querySelector("span.flex"), bd = b.querySelector('span[id^="badge-boss"]');
+    var svg = b.querySelector("svg");
+    items.push({ key: b.dataset.bossNav, label: (sp ? sp.textContent : b.textContent).replace(/\s+/g, " ").trim(), icon: svg ? svg.outerHTML : "", badge: bd ? bd.id : "" });
+  });
+  var byKey = {}; items.forEach(function (i) { byKey[i.key] = i; });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  // bottom bar
+  var bar = document.getElementById("gpm-bar");
+  bar.innerHTML = MAIN.filter(function (k) { return byKey[k]; }).map(function (k) {
+    return '<button type="button" data-k="' + k + '" onclick="window.gpmGo(\'' + k + '\')">' + byKey[k].icon + '<span>' + SHORT[k] + '</span><em class="gpm-badge" data-for="' + byKey[k].badge + '"></em></button>';
+  }).join("") + '<button type="button" data-k="more" onclick="window.gpmOpenMore()">' + ICON_MORE + '<span>More</span><em class="gpm-badge" data-for="more"></em></button>';
+
+  // more sheet
+  var grid = document.getElementById("gpm-grid");
+  var rest = items.filter(function (i) { return MAIN.indexOf(i.key) < 0; });
+  grid.innerHTML = rest.map(function (i) {
+    return '<button type="button" class="gpm-tile" data-k="' + i.key + '" onclick="window.gpmGo(\'' + i.key + '\')"><i>' + i.icon + '</i><span>' + esc(i.label) + '</span><em class="gpm-badge" data-for="' + i.badge + '"></em></button>';
+  }).join("") + '<button type="button" class="gpm-tile out" onclick="window.gpmCloseMore();window.handleLogout()"><i>' + ICON_OUT + '</i><span>Logout</span></button>';
+
+  // brand in the app bar
+  var logo = document.querySelector("#boss-sidebar img");
+  var left = root.querySelector("header>div>div:first-child");
+  if (left) {
+    var brand = document.createElement("div");
+    brand.className = "gpm-brand";
+    brand.innerHTML = '<img class="gpm-logo" alt="Galaxy Point" src="' + (logo ? logo.getAttribute("src") : "") + '"><div><b id="gpm-title">Dashboard</b><small>Galaxy Point</small></div>';
+    left.insertBefore(brand, left.firstChild);
+  }
+
+  // home hero with quick actions
+  var main = root.querySelector("main");
+  var hero = document.createElement("div");
+  hero.className = "gpm-hero";
+  var qa = [["tasks", "Assign Task"], ["staffreport", "Reports"], ["breaks", "Breaks"], ["leaves", "Leaves"]].filter(function (q) { return byKey[q[0]]; });
+  hero.innerHTML = '<p class="gpm-hi" id="gpm-hi"></p><p class="gpm-nm">Jagdish Boss</p><p class="gpm-dt" id="gpm-dt"></p><div class="gpm-qa">' +
+    qa.map(function (q) { return '<button type="button" onclick="window.gpmGo(\'' + q[0] + '\')">' + byKey[q[0]].icon + '<span>' + q[1] + '</span></button>'; }).join("") + '</div>';
+  main.insertBefore(hero, main.firstChild);
+  function greet() {
+    var d = new Date(), h = d.getHours();
+    document.getElementById("gpm-hi").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    document.getElementById("gpm-dt").textContent = d.toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+  }
+  greet(); setInterval(greet, 60000);
+
+  // actions
+  window.gpmGo = function (k) { window.gpmCloseMore(); window.switchBossTab(k); };
+  window.gpmOpenMore = function () { document.getElementById("gpm-sheet").classList.add("open"); };
+  window.gpmCloseMore = function () { document.getElementById("gpm-sheet").classList.remove("open"); };
+
+  // keep active tab, title and badges in sync with the existing sidebar
+  var lastTab = "";
+  function syncTab() {
+    var a = document.querySelector("#boss-sidebar .boss-nav-btn.bg-gp-blue");
+    var k = a ? a.dataset.bossNav : "live";
+    root.dataset.gpmTab = k;
+    document.getElementById("gpm-title").textContent = k === "live" ? "Dashboard" : (TITLES[k] || (byKey[k] ? byKey[k].label : "Boss Panel"));
+    [].forEach.call(document.querySelectorAll("#gpm-bar button"), function (b) {
+      b.classList.toggle("on", b.dataset.k === k || (b.dataset.k === "more" && MAIN.indexOf(k) < 0));
+    });
+    [].forEach.call(grid.querySelectorAll(".gpm-tile[data-k]"), function (t) { t.classList.toggle("on", t.dataset.k === k); });
+    if (k !== lastTab) { lastTab = k; if (mq.matches) window.scrollTo(0, 0); }
+  }
+  function syncBadges() {
+    var more = 0;
+    [].forEach.call(document.querySelectorAll(".gpm-badge[data-for]"), function (el) {
+      var id = el.dataset["for"]; if (id === "more") return;
+      var src = id && document.getElementById(id), n = src ? parseInt(src.textContent, 10) || 0 : 0;
+      var show = n > 0 && !(src && src.classList.contains("hidden"));
+      el.classList.toggle("show", show); el.textContent = n > 99 ? "99+" : n;
+      el.dataset.tone = id === "badge-boss-onbreak" || id === "badge-boss-pending-tasks" ? "amber" : "";
+      if (show && el.closest(".gpm-tile")) more += n;
+    });
+    var m = document.querySelector('.gpm-badge[data-for="more"]');
+    if (m) { m.classList.toggle("show", more > 0); m.textContent = more > 99 ? "99+" : more; }
+  }
+  new MutationObserver(syncTab).observe(document.getElementById("boss-sidebar"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  setInterval(syncBadges, 1000); syncTab(); syncBadges();
+
+  // table cells get a label from their column heading (used by the card layout on phones)
+  var queued = false;
+  function labelTables() {
+    queued = false;
+    if (!mq.matches) return;
+    [].forEach.call(main.querySelectorAll("table"), function (t) {
+      var heads = [].map.call(t.querySelectorAll("thead th"), function (h) { return h.textContent.replace(/\s+/g, " ").trim(); });
+      if (!heads.length) return;
+      [].forEach.call(t.querySelectorAll("tbody tr"), function (tr) {
+        var i = 0;
+        [].forEach.call(tr.children, function (td) {
+          if (!td.hasAttribute("data-label")) td.setAttribute("data-label", heads[i] || "");
+          i += td.colSpan || 1;
+        });
+      });
+    });
+  }
+  new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(labelTables); } }).observe(main, { childList: true, subtree: true });
+  labelTables();
+  if (mq.addEventListener) mq.addEventListener("change", function () { labelTables(); window.gpmCloseMore(); });
+})();
+</script>
 </body>
 </html>
